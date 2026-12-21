@@ -372,6 +372,10 @@ const server = http.createServer(async (req, res) => {
       await handleApi(req, res, url);
       return;
     }
+    if (url.pathname === "/favicon.ico") {
+      serveStatic(req, res, "/favicon.svg");
+      return;
+    }
     if (req.method !== "GET" && req.method !== "HEAD") {
       sendJson(res, 405, { error: "Method not allowed" });
       return;
